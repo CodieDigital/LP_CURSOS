@@ -18,16 +18,7 @@ export function ImageText({
   refSection,
   aspectRatio = "704/457",
 }: ImageTextProps) {
-  const {
-    title,
-    images,
-    subtitle,
-    Section,
-    description,
-    jsonContent,
-    linkText,
-    linkUrl,
-  } = useDynamicSection<{
+  const { title, images, subtitle, Section, description, jsonContent, linkText, linkUrl } = useDynamicSection<{
     items: { title?: string; description?: string }[];
     inverted?: boolean;
   }>({
@@ -91,19 +82,9 @@ export function ImageText({
       >
         <Container>
           <div className="text">
-            {subtitle && (
-              <div
-                className="subtitle font-18-bold"
-                dangerouslySetInnerHTML={{ __html: subtitle }}
-              />
-            )}
+            {subtitle && <div className="subtitle font-18-bold" dangerouslySetInnerHTML={{ __html: subtitle }} />}
 
-            {title && (
-              <h2
-                className="font-48-bold"
-                dangerouslySetInnerHTML={{ __html: title }}
-              />
-            )}
+            {title && <h2 className="font-48-bold" dangerouslySetInnerHTML={{ __html: title }} />}
 
             {description && (
               <div
@@ -114,44 +95,37 @@ export function ImageText({
               />
             )}
 
-            {Array.isArray(jsonContent?.items) &&
-              jsonContent.items.length > 0 && (
-                <ul>
-                  {jsonContent.items.map((item, index) => (
-                    <li key={index}>
-                      <div className="title">
-                        <Icon name="CheckListIcon" />
+            {Array.isArray(jsonContent?.items) && (jsonContent as any).items.length > 0 && (
+              <ul>
+                {(jsonContent as any).items.map((item, index) => (
+                  <li key={index}>
+                    <div className="title">
+                      <Icon name="CheckListIcon" />
 
-                        <h3
-                          className="font-18"
-                          dangerouslySetInnerHTML={{
-                            __html: item.title || "",
-                          }}
-                        />
-                      </div>
+                      <h3
+                        className="font-18"
+                        dangerouslySetInnerHTML={{
+                          __html: item.title || "",
+                        }}
+                      />
+                    </div>
 
-                      {item.description &&
-                        item.description !== "<p><br></p>" && (
-                          <div
-                            className="font-16-regular content"
-                            dangerouslySetInnerHTML={{
-                              __html: item.description || "",
-                            }}
-                          />
-                        )}
-                    </li>
-                  ))}
-                </ul>
-              )}
+                    {item.description && item.description !== "<p><br></p>" && (
+                      <div
+                        className="font-16-regular content"
+                        dangerouslySetInnerHTML={{
+                          __html: item.description || "",
+                        }}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
 
             {linkText && linkUrl && (
               <div className="button">
-                <Button
-                  href={linkUrl}
-                  text={linkText}
-                  className="font-16-bold"
-                  target="_blank"
-                />
+                <Button href={linkUrl} text={linkText} className="font-16-bold" target="_blank" />
               </div>
             )}
           </div>

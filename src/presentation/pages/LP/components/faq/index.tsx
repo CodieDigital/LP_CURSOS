@@ -52,33 +52,29 @@ export function Faq() {
   return (
     <Error name="Faq">
       <Section>
-        <S.Faq
-          className="spacing-y-100"
-          $boxBackground={jsonContent?.boxBackground}
-        >
+        <S.Faq className="spacing-y-100" $boxBackground={jsonContent?.boxBackground}>
           <Container>
             <div className="text">
               <h2 className="font-48-bold">Perguntas Frequentes</h2>
 
-              {Array.isArray(jsonContent?.items) &&
-                jsonContent?.items.length > 0 && (
-                  <div className="faq-list">
-                    {jsonContent?.items.map((item, index) => (
-                      <Accordion
-                        key={index}
-                        title={item.title || ""}
-                        children={
-                          <div
-                            className="font-16-regular description"
-                            dangerouslySetInnerHTML={{
-                              __html: item.description || "",
-                            }}
-                          />
-                        }
-                      />
-                    ))}
-                  </div>
-                )}
+              {Array.isArray(jsonContent?.items) && (jsonContent as any)?.items.length > 0 && (
+                <div className="faq-list">
+                  {(jsonContent as any)?.items.map((item, index) => (
+                    <Accordion
+                      key={index}
+                      title={item.title || ""}
+                      children={
+                        <div
+                          className="font-16-regular description"
+                          dangerouslySetInnerHTML={{
+                            __html: item.description || "",
+                          }}
+                        />
+                      }
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </Container>
         </S.Faq>

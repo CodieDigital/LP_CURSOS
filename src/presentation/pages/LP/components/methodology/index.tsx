@@ -77,12 +77,7 @@ export function Methodology() {
         <S.Methodology className="spacing-y-100">
           <Container>
             <div className="text">
-              {title && (
-                <h2
-                  className="font-48-bold"
-                  dangerouslySetInnerHTML={{ __html: title }}
-                />
-              )}
+              {title && <h2 className="font-48-bold" dangerouslySetInnerHTML={{ __html: title }} />}
 
               {description && (
                 <div
@@ -94,41 +89,35 @@ export function Methodology() {
               )}
             </div>
 
-            {Array.isArray(jsonContent?.items) &&
-              jsonContent?.items?.length > 0 && (
-                <div className="cards">
-                  {jsonContent?.items?.map((item) => (
-                    <div
-                      key={item?.id}
-                      style={{
-                        background: jsonContent?.boxBackground || "transparent",
-                      }}
-                    >
-                      {item?.image?.length > 0 && (
-                        <div className="icon">
-                          <NextImage src={item?.image?.[0]?.url} />
-                        </div>
-                      )}
+            {Array.isArray(jsonContent?.items) && (jsonContent as any)?.items?.length > 0 && (
+              <div className="cards">
+                {(jsonContent as any)?.items?.map((item) => (
+                  <div
+                    key={item?.id}
+                    style={{
+                      background: jsonContent?.boxBackground || "transparent",
+                    }}
+                  >
+                    {item?.image?.length > 0 && (
+                      <div className="icon">
+                        <NextImage src={item?.image?.[0]?.url} />
+                      </div>
+                    )}
 
-                      {item?.title && (
-                        <h3
-                          className="font-24-bold"
-                          dangerouslySetInnerHTML={{ __html: item?.title }}
-                        />
-                      )}
+                    {item?.title && <h3 className="font-24-bold" dangerouslySetInnerHTML={{ __html: item?.title }} />}
 
-                      {item?.description && (
-                        <div
-                          className="description font-18-regular"
-                          dangerouslySetInnerHTML={{
-                            __html: item?.description,
-                          }}
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
+                    {item?.description && (
+                      <div
+                        className="description font-18-regular"
+                        dangerouslySetInnerHTML={{
+                          __html: item?.description,
+                        }}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </Container>
         </S.Methodology>
       </Section>
